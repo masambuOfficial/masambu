@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Briefcase, FileText, Home, Layers, Mail, Moon, Sun, User } from "lucide-react";
-import { profile } from "@/lib/data";
 
 const links = [
   { href: "/", label: "Home", Icon: Home },
@@ -84,15 +83,15 @@ export default function Header() {
           <Sun size={17} className="icon-sun" />
           <Moon size={17} className="icon-moon" />
         </button>
-        <a
-          href={`mailto:${profile.email}`}
+        <Link
+          href="/#contact"
           className={`hidden items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-sm font-medium sm:flex ${pill} !bg-foreground text-background transition-opacity hover:opacity-85`}
         >
           <span className="grid size-9 place-items-center rounded-full bg-background text-foreground">
             <Mail size={16} />
           </span>
           Let&apos;s talk
-        </a>
+        </Link>
       </nav>
     </header>
   );

@@ -49,7 +49,6 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
-  icons: { icon: "/images/masambu-logo.svg" },
 };
 
 // Applies the saved theme before first paint to avoid a flash.
