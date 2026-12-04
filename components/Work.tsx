@@ -88,56 +88,32 @@ export default function Work({ projects }: { projects: Project[] }) {
 
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label="Project categories"
-        className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1"
-      >
-        {[{ id: "all" as const, label: "Show all" }, ...categories].map((c) => (
-          <button
-            key={c.id}
-            role="tab"
-            aria-selected={category === c.id}
-            onClick={() => {
-              setCategory(c.id);
-              reset();
-            }}
-            className={chip(category === c.id)}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col-reverse gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div
-          role="group"
-          aria-label="Clients"
-          className="-mx-6 flex items-center gap-2 overflow-x-auto px-6 pb-1"
+          role="tablist"
+          aria-label="Project categories"
+          className="flex flex-wrap gap-2"
         >
-          <span className="mono-label mr-1 shrink-0">Client</span>
-          {[{ id: "all" as const, short: "All" }, ...activeClients].map((c) => (
+          {[{ id: "all" as const, label: "Show all" }, ...categories].map((c) => (
             <button
               key={c.id}
-              aria-pressed={client === c.id}
+              role="tab"
+              aria-selected={category === c.id}
               onClick={() => {
-                setClient(c.id);
+                setCategory(c.id);
                 reset();
               }}
-              className={`${chip(client === c.id)} !px-3 !py-1.5`}
+              className={chip(category === c.id)}
             >
-              {c.short}
-              {c.id !== "all" && (
-                <span className="ml-1.5 opacity-60">{clientCounts.get(c.id)}</span>
-              )}
+              {c.label}
             </button>
           ))}
         </div>
 
-        <label className="relative block md:w-64">
+        <label className="relative block w-full shrink-0 lg:w-72">
           <Search
-            size={15}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+            size={16}
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
           />
           <input
             type="search"
@@ -146,11 +122,52 @@ export default function Work({ projects }: { projects: Project[] }) {
               setQuery(e.target.value);
               reset();
             }}
-            placeholder="Search work"
+            placeholder="Search projects or clients"
             aria-label="Search work"
-            className="w-full rounded-full border border-line bg-surface py-2 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-muted focus:border-foreground/40"
+            className="w-full rounded-full border border-line bg-surface py-2.5 pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-muted focus:border-foreground/40"
           />
         </label>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Filter by client"
+        className="mt-6 border-t border-line pt-5"
+      >
+        <span className="mono-label mb-3 block">Filter by client</span>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:flex-wrap">
+          {[{ id: "all" as const, short: "All clients" }, ...activeClients].map(
+            (c) => {
+              const on = client === c.id;
+              const count =
+                c.id === "all" ? projects.length : clientCounts.get(c.id);
+              return (
+                <button
+                  key={c.id}
+                  aria-pressed={on}
+                  onClick={() => {
+                    setClient(c.id);
+                    reset();
+                  }}
+                  className={`flex items-center justify-between gap-3 border px-3.5 py-2.5 text-left text-sm transition-colors ${
+                    on
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-line text-muted hover:border-foreground/40 hover:text-foreground"
+                  }`}
+                >
+                  <span className="truncate">{c.short}</span>
+                  <span
+                    className={`px-2 py-0.5 text-xs tabular-nums ${
+                      on ? "bg-background/15" : "bg-foreground/5"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            },
+          )}
+        </div>
       </div>
 
       <p className="mono-label mt-8" aria-live="polite">

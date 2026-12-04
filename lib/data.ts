@@ -8,7 +8,7 @@ export const profile = {
   email: "masambue11@gmail.com",
   phone: "+256 782 440907",
   phoneHref: "tel:+256782440907",
-  linkedin: "https://www.linkedin.com/in/masambu-emmanuel-0a66b16a/",
+  linkedin: "https://www.linkedin.com/in/masambu/",
   github: "https://github.com/masambuOfficial",
   about:
     "I'm a versatile professional at the intersection of creativity and technology. With a Bachelor of Science in Communication and Media Technology and a Diploma in Information Management Systems, I bring a blend of skills: from multimedia productions to immersive interfaces and full-stack web applications. I thrive where innovation meets aesthetics.",
@@ -113,16 +113,10 @@ export type Client = {
  */
 const clientList = [
   {
-    id: "hesfb",
-    name: "Higher Education Students' Financing Board",
-    short: "HESFB",
-    blurb: "Website and livestream production for Uganda's students' loan scheme.",
-  },
-  {
     id: "igad",
     name: "IGAD",
     short: "IGAD",
-    blurb: "Audio-visual production and the IGAD Support Platform.",
+    blurb: "Audio-visual production, the IGAD Support Platform and the HEPRR RAC meeting site.",
     playlistId: "PLKzbcZTAbMVw",
     playlistCategory: "video",
   },
@@ -133,22 +127,34 @@ const clientList = [
     blurb: "Travel and tourism websites and platforms.",
   },
   {
-    id: "kingdom-life",
-    name: "Kingdom Life Tabernacle",
-    short: "Kingdom Life",
-    blurb: "Website, livestream and episodic video production for the church.",
+    id: "uipe",
+    name: "Uganda Institution of Professional Engineers",
+    short: "UIPE",
+    blurb: "The AEW-AEC conference platform for UNESCO Africa Engineering Week.",
   },
   {
-    id: "unesco-aew",
-    name: "UNESCO Africa Engineering Week",
-    short: "UNESCO AEW",
-    blurb: "A multilingual conference platform with payments.",
+    id: "kingdom-life",
+    name: "Kingdom Life Tabernacle",
+    short: "KLT",
+    blurb: "Website, livestream and episodic video production for the church.",
   },
   {
     id: "refactory",
     name: "Refactory",
     short: "Refactory",
     blurb: "Product design for an information management system.",
+  },
+  {
+    id: "hesfb",
+    name: "Higher Education Students' Financing Board",
+    short: "HESFB",
+    blurb: "Website, communications and livestream production for Uganda's students' loan scheme.",
+  },
+  {
+    id: "kafu-prime-cuts",
+    name: "Kafu Prime Cuts",
+    short: "Kafu Prime Cuts",
+    blurb: "Brand launch: identity, signage, social media and an online shop.",
   },
   {
     id: "various",
@@ -179,16 +185,17 @@ export type Project = {
   href?: string;
   /** YouTube video id; opens in a modal player when set. */
   youtubeId?: string;
+  /** The live site is gone: card shows a "No longer live" tag and links nowhere. */
+  archived?: boolean;
 };
 
 export const projects: Project[] = [
   {
     title: "AEW-AEC Conference Platform",
-    client: "unesco-aew",
+    client: "uipe",
     category: "web",
     description:
       "Full-stack event management for UNESCO Africa Engineering Week: multilingual, with payments and 1000+ registrations.",
-    meta: "Next.js · NestJS · 2025",
     image: "/images/aewaec-conference-2025.png",
     href: "/projects/aew-aec",
   },
@@ -200,11 +207,15 @@ export const projects: Project[] = [
     href: "https://kingdomlifetabernacle.net/",
   },
   {
-    title: "Higher Education Students' Financing Board",
+    title: "HESFB Website & Communications",
     client: "hesfb",
     category: "wordpress",
-    image: "/images/hesfb.go.ug.png",
-    href: "https://hesfb.go.ug/",
+    featured: true,
+    description:
+      "Redesigned the site, then ran communications, social media, events and livestreams through the 2024 loan application season.",
+    image: "/images/hesfb/home-2024.webp",
+    href: "/projects/hesfb",
+    archived: true,
   },
   {
     title: "IGAD Support Platform",
@@ -212,6 +223,17 @@ export const projects: Project[] = [
     category: "wordpress",
     image: "/images/igadsupportplatform.org.png",
     href: "https://igadsupportplatform.org/",
+  },
+  {
+    title: "3rd RAC Meeting Event Site",
+    client: "igad",
+    category: "web",
+    date: "2025-11-18",
+    description:
+      "Event website for the 3rd Regional Advisory Committee meeting of IGAD's HEPRR programme in Lusaka, Zambia: speakers, a three-stage agenda and registration.",
+    image: "/images/igad/rac-meeting-2025.webp",
+    meta: "Event site · 2025",
+    href: "https://racmeeting.netlify.app/",
   },
   {
     title: "Likana Safaris Uganda",
@@ -242,6 +264,17 @@ export const projects: Project[] = [
       "A clean, intuitive interface for managing student and institutional data, built around simple, efficient workflows.",
     image: "/images/rims-portal.png",
     href: "https://www.figma.com/proto/R5l024UZvT2NOhnaGs6nmn/refactory-IMS?node-id=953-98&node-type=canvas&t=GxO8Qf1wkqlXtXqS-1&scaling=contain&content-scaling=fixed&page-id=402%3A18&starting-point-node-id=892%3A2&show-proto-sidebar=1",
+  },
+  {
+    title: "Kafu Prime Cuts Brand Launch",
+    client: "kafu-prime-cuts",
+    category: "graphics",
+    featured: true,
+    description:
+      "Identity, a street signpost, three months of Instagram and Facebook, and an online shop for a Kampala butcher.",
+    image: "/images/kafu/snapshot.webp",
+    meta: "Brand · Social · Web · 2022",
+    href: "/projects/kafu-prime-cuts",
   },
   {
     title: "Logo Designs",

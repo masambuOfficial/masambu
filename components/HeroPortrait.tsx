@@ -1,4 +1,4 @@
-import Image from "next/image";
+import PortraitReveal from "@/components/PortraitReveal";
 
 // Fixed values (not random) so server and client render identically.
 const particles = [
@@ -93,14 +93,7 @@ export default function HeroPortrait() {
       {/* Frame */}
       <div className="portrait-float relative">
         <div className="relative aspect-[4/5] w-48 overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_30px_80px_-30px_var(--glow)] transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-[-1.5deg] group-hover:border-accent/70 group-hover:shadow-[0_30px_90px_-20px_var(--glow)] sm:w-56 md:w-64">
-          <Image
-            src="/images/profile-pic.png"
-            alt="Portrait of Masambu"
-            fill
-            priority
-            sizes="(min-width: 768px) 256px, 224px"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+          <PortraitReveal />
           {/* Light sweep across the frame on hover */}
           <span
             aria-hidden

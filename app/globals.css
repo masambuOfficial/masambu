@@ -165,6 +165,33 @@ body {
   animation: drift 7s ease-in-out infinite;
 }
 
+/* Hero portrait: grayscale at rest; on hover each colour group (.c0 shadows
+   → .c9 highlights, see scripts/build-portrait.mjs) fills in one after another.
+   Leaving hover fades everything back to gray together. */
+.portrait-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.portrait-art :is(path, rect, polygon) {
+  fill: var(--g);
+  transition: fill 0.5s ease;
+}
+.group:hover .portrait-art :is(path, rect, polygon),
+.portrait-art[data-active] :is(path, rect, polygon) {
+  fill: var(--c);
+  transition: fill 0.6s ease var(--d, 0s);
+}
+.portrait-art .c1 { --d: 0.15s; }
+.portrait-art .c2 { --d: 0.3s; }
+.portrait-art .c3 { --d: 0.45s; }
+.portrait-art .c4 { --d: 0.6s; }
+.portrait-art .c5 { --d: 0.75s; }
+.portrait-art .c6 { --d: 0.9s; }
+.portrait-art .c7 { --d: 1.05s; }
+.portrait-art .c8 { --d: 1.2s; }
+.portrait-art .c9 { --d: 1.35s; }
+
 /* Failsafe: the intro overlay always clears itself, even if JS never runs. */
 @keyframes loader-out {
   to {

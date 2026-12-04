@@ -9,8 +9,9 @@ import {
   Shapes,
 } from "lucide-react";
 import Work from "@/components/Work";
+import EmailButton from "@/components/EmailButton";
 import TrackLink from "@/components/TrackLink";
-import { profile, tracks } from "@/lib/data";
+import { clients, profile, tracks } from "@/lib/data";
 import { getAllProjects } from "@/lib/work";
 import { Suspense } from "react";
 
@@ -46,6 +47,26 @@ const btn =
 // Fill that wipes in from the left on hover.
 const sweep =
   "absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100";
+
+// Headline numbers under the hero. Counts come from data.ts, so they stay current.
+const stats = [
+  {
+    value: `${tracks[0].years}+`,
+    label: "Years in communications, livestream and creative production",
+  },
+  {
+    value: `${tracks[1].years}+`,
+    label: "Years building websites and full-stack web products",
+  },
+  {
+    value: `${clients.filter((c) => c.id !== "various").length}`,
+    label: "Organisations served, from regional bodies to churches and startups",
+  },
+  {
+    value: "1000+",
+    label: "Conference registrations run through the AEW-AEC platform",
+  },
+];
 
 export default function Home() {
   return (
@@ -113,6 +134,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Stats */}
+      <section aria-label="At a glance" className="border-t border-line py-16">
+        <div className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="group border-b border-r border-line p-6 transition-colors hover:bg-surface sm:p-8"
+            >
+              <p className="text-5xl font-semibold tracking-[-0.04em] text-accent sm:text-6xl">
+                {s.value}
+              </p>
+              <p className="mt-4 max-w-[22ch] text-sm leading-relaxed text-muted">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* About */}
       <section id="about" className="border-t border-line py-24">
         <SectionLabel>About</SectionLabel>
@@ -174,7 +214,7 @@ export default function Home() {
                   return (
                     <div
                       key={s.title}
-                      className="group relative overflow-hidden rounded-3xl border border-line bg-surface p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-[0_20px_50px_-20px_var(--glow)]"
+                      className="group relative overflow-hidden border border-line bg-surface p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-[0_20px_50px_-20px_var(--glow)]"
                     >
                       {/* Accent glow that sweeps up on hover */}
                       <span
@@ -227,13 +267,50 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" className="border-t border-line py-28">
         <SectionLabel>Contact</SectionLabel>
-        <a
-          href={`mailto:${profile.email}`}
-          className="break-all text-3xl font-semibold tracking-[-0.04em] underline decoration-line decoration-2 underline-offset-8 transition-colors hover:decoration-accent sm:text-6xl"
-        >
-          {profile.email}
-        </a>
-        <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-muted">
+        <h2 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-6xl">
+          Have a website, event or story that needs to be{" "}
+          <span className="text-accent">seen?</span>
+        </h2>
+        <p className="mt-6 max-w-xl leading-relaxed text-muted">
+          Tell me what you&apos;re working on. Whether it&apos;s a new site, a
+          livestream or a brand that needs pulling together, I&apos;ll come back
+          with a clear plan and an honest quote.
+        </p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <EmailButton
+            email={profile.email}
+            subject="Project inquiry"
+            body={"Hi Masambu,\n\nI'd like to talk about a project:\n\n"}
+            className={`${btn} border-foreground bg-foreground text-background hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_10px_30px_-10px_var(--glow)] active:translate-y-0 active:scale-95`}
+          >
+            <span aria-hidden className={sweep} />
+            <span className="relative">Let&apos;s talk</span>
+            <ArrowUpRight
+              size={15}
+              className="relative transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
+            />
+          </EmailButton>
+          <a
+            href="/website-quote"
+            className={`${btn} border-foreground/30 hover:-translate-y-0.5 hover:border-foreground active:translate-y-0 active:scale-95`}
+          >
+            <span aria-hidden className={`${sweep} !bg-foreground`} />
+            <span className="relative transition-colors duration-300 group-hover:text-background">
+              Get a website quote
+            </span>
+            <ArrowUpRight
+              size={15}
+              className="relative transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-background"
+            />
+          </a>
+        </div>
+        <p className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-muted">
+          <a
+            href={`mailto:${profile.email}`}
+            className="break-all hover:text-foreground"
+          >
+            {profile.email}
+          </a>
           <a href={profile.phoneHref} className="hover:text-foreground">
             {profile.phone}
           </a>

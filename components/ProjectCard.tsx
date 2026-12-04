@@ -23,6 +23,9 @@ export function ProjectCard({
   showClient?: boolean;
 }) {
   const external = project.href?.startsWith("http");
+  // An archived live site can't be visited, but its internal case study can.
+  const clickable =
+    !!project.youtubeId || (!!project.href && !(project.archived && external));
   const category = categories.find((c) => c.id === project.category)?.label;
   const client = clients.find((c) => c.id === project.client)?.short;
   const meta =
@@ -32,7 +35,7 @@ export function ProjectCard({
       .join(" · ");
 
   const body = (
-    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors duration-300 group-hover:border-foreground/30">
+    <div className="flex h-full flex-col overflow-hidden border border-line bg-surface transition-colors duration-300 group-hover:border-foreground/30">
       <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
         <Image
           src={project.image}
@@ -52,15 +55,22 @@ export function ProjectCard({
             </span>
           </span>
         )}
+        {project.archived && (
+          <span className="absolute left-3 top-3 bg-background/90 px-2.5 py-1 text-xs font-medium text-muted backdrop-blur-sm">
+            No longer live
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="mono-label">{meta}</p>
         <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-medium leading-snug">
           {project.title}
-          <ArrowUpRight
-            size={18}
-            className="mt-1 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-          />
+          {clickable && (
+            <ArrowUpRight
+              size={18}
+              className="mt-1 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+            />
+          )}
         </h3>
         {project.description && (
           <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -72,6 +82,11 @@ export function ProjectCard({
   );
 
   const cls = "group block h-full text-left";
+
+  // Link-less work, or an archived external site, is shown but not clickable.
+  if (!clickable) {
+    return <div className="h-full">{body}</div>;
+  }
 
   if (project.youtubeId) {
     return (

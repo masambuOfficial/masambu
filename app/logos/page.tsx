@@ -30,7 +30,7 @@ export default function LogosPage() {
         {logos.map((l) => (
           <div
             key={l.src}
-            className="relative aspect-square rounded-lg border border-line bg-white p-8"
+            className="relative aspect-square border border-line bg-white p-8"
           >
             <Image
               src={l.src}

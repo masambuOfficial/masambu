@@ -145,7 +145,7 @@ export default function AewAecPage() {
           ))}
         </div>
         <a
-          href="https://aewaec-git-main-masambuofficials-projects.vercel.app/en"
+          href="https://africaengineeringweek2025.netlify.app/en"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-10 inline-block rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-80"
@@ -154,7 +154,7 @@ export default function AewAecPage() {
         </a>
       </header>
 
-      <div className="relative aspect-video overflow-hidden rounded-lg border border-line">
+      <div className="relative aspect-video overflow-hidden border border-line">
         <Image
           src="/images/aewaec-conference-2025.png"
           alt="Screenshot of the AEW-AEC Conference Platform"
